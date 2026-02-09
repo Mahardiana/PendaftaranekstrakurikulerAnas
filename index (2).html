@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran Ekstrakurikuler - SMAN 1 Tarakan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --mahogany-dark: #4A2C2A;
+            --mahogany-medium: #6B4F4F;
+            --mahogany-light: #8B7355;
+            --mahogany-cream: #D4B996;
+            --mahogany-gold: #C19A6B;
+            --text-light: #FFF8F0;
+            --text-dark: #3A2C2C;
+            --error: #E63946;
+            --success: #2A9D8F;
+        }
+        
+        body {
+            background-color: #F5F1EB;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 248, 240, 0.9) 0%, rgba(245, 241, 235, 0.9) 90%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animasi goyang untuk menu */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-3px); }
+            20%, 40%, 60%, 80% { transform: translateX(3px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(74, 44, 42, 0.2);
+            overflow: hidden;
+            border: 1px solid var(--mahogany-cream);
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--mahogany-dark) 0%, var(--mahogany-medium) 100%);
+            color: var(--text-light);
+            padding: 35px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23c19a6b' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.1;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .logo {
+            width: 110px;
+            height: 110px;
+            background: linear-gradient(135deg, var(--mahogany-gold) 0%, var(--mahogany-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 6px solid var(--mahogany-cream);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: rotate(15deg);
+        }
+        
+        .logo i {
+            font-size: 55px;
+            color: var(--text-light);
+        }
+        
+        .school-name {
+            text-align: left;
+        }
+        
+        .school-name h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+        }
+        
+        .school-name p {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 500px;
+        }
+        
+        .form-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-top: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Navigasi Menu */
+        .nav-container {
+            background-color: var(--mahogany-medium);
+            padding: 0 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(74, 44, 42, 0.2);
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-item {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-link {
+            display: block;
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 18px 10px;
+            font-weight: 500;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--mahogany-dark);
+            color: var(--mahogany-gold);
+        }
+        
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background-color: var(--mahogany-gold);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Form Container */
+        .form-container {
+            padding: 40px;
+        }
+        
+        .info-box {
+            background-color: var(--mahogany-cream);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--mahogany-gold);
+        }
+        
+        .info-box p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-box i {
+            margin-right: 10px;
+            color: var(--mahogany-medium);
+            width: 20px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px dashed var(--mahogany-cream);
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--mahogany-dark);
+            margin-bottom: 25px;
+            padding-left: 15px;
+            border-left: 5px solid var(--mahogany-gold);
+        }
+        
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .form-col {
+            flex: 1;
+            min-width: 280px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--mahogany-dark);
+            font-size: 16px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: var(--error);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--mahogany-cream);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: #FFFCF8;
+            color: var(--text-dark);
+        }
+        
+        .form-control:focus {
+            border-color: var(--mahogany-gold);
+            box-shadow: 0 0 0 3px rgba(193, 154, 107, 0.2);
+            outline: none;
+            background-color: white;
+        }
+        
+        .form-control.error {
+            border-color: var(--error);
+        }
+        
+        .error-message {
+            color: var(--error);
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 10px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--mahogany-gold);
+        }
+        
+        /* Grid Ekstrakurikuler */
+        .extracurricular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .extracurricular-card {
+            border: 2px solid var(--mahogany-cream);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background-color: #FFFCF8;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .extracurricular-card:hover {
+            border-color: var(--mahogany-gold);
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(74, 44, 42, 0.1);
+        }
+        
+        .extracurricular-card.selected {
+            border-color: var(--mahogany-medium);
+            background-color: var(--mahogany-cream);
+            box-shadow: 0 5px 15px rgba(74, 44, 42, 0.1);
+        }
+        
+        .extracurricular-card i {
+            font-size: 28px;
+            color: var(--mahogany-medium);
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .extracurricular-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--mahogany-dark);
+        }
+        
+        .extracurricular-card .schedule {
+            font-size: 14px;
+            color: var(--mahogany-medium);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .extracurricular-card .schedule i {
+            font-size: 14px;
+            margin-right: 5px;
+            margin-bottom: 0;
+            display: inline;
+        }
+        
+        .extracurricular-card .desc {
+            font-size: 13px;
+            color: #666;
+            margin-top: 10px;
+        }
+        
+        /* Button Submit */
+        .btn-submit {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(to right, var(--mahogany-dark), var(--mahogany-medium));
+            color: var(--text-light);
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 40px;
+            letter-spacing: 1px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(to right, var(--mahogany-medium), var(--mahogany-light));
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(74, 44, 42, 0.3);
+        }
+        
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--mahogany-dark);
+            color: var(--mahogany-cream);
+            font-size: 15px;
+            border-top: 1px solid var(--mahogany-medium);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .contact-info a {
+            color: var(--mahogany-gold);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-item {
+                width: 100%;
+            }
+            
+            .nav-link {
+                padding: 15px;
+            }
+            
+            .extracurricular-grid {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 25px 20px;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .school-name {
+                text-align: center;
+            }
+            
+            .nav-container {
+                padding: 0 20px;
+            }
+        }
+        
+        /* Modal untuk detail ekstrakurikuler */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--mahogany-medium);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .modal-close:hover {
+            color: var(--mahogany-dark);
+        }
+        
+        .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--mahogany-dark);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--mahogany-cream);
+            padding-bottom: 10px;
+        }
+        
+        .modal-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .modal-info-item {
+            flex: 1;
+            min-width: 200px;
+            background-color: #FFFCF8;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--mahogany-gold);
+        }
+        
+        .modal-info-item h4 {
+            color: var(--mahogany-medium);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .modal-info-item p {
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .modal-description {
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <div class="logo">
+                    <i class="fas fa-school"></i>
+                </div>
+                <div class="school-name">
+                    <h1>SMAN 1 TARAKAN</h1>
+                    <p>Jl. KH Dewantara, Karang Balik, Tarakan Barat, Kalimantan Utara</p>
+                    <p>Sekolah Unggulan Berbasis Teknologi dan Karakter</p>
+                </div>
+            </div>
+            <h2 class="form-title">FORMULIR PENDAFTARAN EKSTRAKURIKULER</h2>
+            <p>Tahun Ajaran 2026/2027</p>
+        </div>
+        
+        <!-- Navigasi Menu -->
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#" class="nav-link" data-target="form-section">Form Pendaftaran</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="extracurricular-section">Daftar Ekstrakurikuler</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" data-target="info-section">Informasi</a></li>
+                <li class="nav-item"><a href="https://sman1tarakan.sch.id" class="nav-link" target="_blank">Website Sekolah</a></li>
+                <li class="nav-item"><a href="#" class="nav-link" id="contact-btn">Kontak Admin</a></li>
+            </ul>
+        </div>
+        
+        <!-- Form Container -->
+        <div class="form-container">
+            <!-- Info Box -->
+            <div class="info-box">
+                <p><i class="fas fa-calendar-alt"></i> <strong>Waktu Pengisian Formulir:</strong> <span id="currentDateTime"></span></p>
+                <p><i class="fas fa-info-circle"></i> Pastikan mengisi semua data dengan benar sebelum mengirim formulir</p>
+            </div>
+            
+            <!-- Form Data Pribadi -->
+            <div class="form-section" id="form-section">
+                <h3 class="section-title">Data Pribadi</h3>
+                
+                <div class="form-row">
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="nama" class="required">Nama Lengkap</label>
+                            <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap">
+                            <div class="error-message" id="nama-error">Heh! Ini belum diisi!</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="nis" class="required">NIS (Nomor Induk Siswa)</label>
+                            <input type="text" id="nis" class="form-control" placeholder="Masukkan NIS">
+                            <div class="error-message" id="nis-error">Heh! Ini belum diisi!</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="kelas" class="required">Kelas</label>
+                            <select id="kelas" class="form-control">
+                                <option value="">Pilih Kelas</option>
+                                <!-- Kelas X -->
+                                <option value="X-A">X-A</option>
+                                <option value="X-B">X-B</option>
+                                <option value="X-C">X-C</option>
+                                <option value="X-D">X-D</option>
+                                <option value="X-E">X-E</option>
+                                <option value="X-F">X-F</option>
+                                <option value="X-G">X-G</option>
+                                <option value="X-H">X-H</option>
+                                <option value="X-I">X-I</option>
+                                <option value="X-J">X-J</option>
+                                <option value="X-K">X-K</option>
+                                <option value="X-L">X-L</option>
+                                <!-- Kelas XI -->
+                                <option value="XI-A">XI-A</option>
+                                <option value="XI-B">XI-B</option>
+                                <option value="XI-C">XI-C</option>
+                                <option value="XI-D">XI-D</option>
+                                <option value="XI-E">XI-E</option>
+                                <option value="XI-F">XI-F</option>
+                                <option value="XI-G">XI-G</option>
+                                <option value="XI-H">XI-H</option>
+                                <option value="XI-I">XI-I</option>
+                                <option value="XI-J">XI-J</option>
+                                <option value="XI-K">XI-K</option>
+                                <option value="XI-L">XI-L</option>
+                                <!-- Kelas XII -->
+                                <option value="XII-A">XII-A</option>
+                                <option value="XII-B">XII-B</option>
+                                <option value="XII-C">XII-C</option>
+                                <option value="XII-D">XII-D</option>
+                                <option value="XII-E">XII-E</option>
+                                <option value="XII-F">XII-F</option>
+                                <option value="XII-G">XII-G</option>
+                                <option value="XII-H">XII-H</option>
+                                <option value="XII-I">XII-I</option>
+                                <option value="XII-J">XII-J</option>
+                                <option value="XII-K">XII-K</option>
+                            </select>
+                            <div class="error-message" id="kelas-error">Heh! Ini belum diisi!</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-col">
+                        <div class="form-group">
+                            <label for="email" class="required">Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="nama@contoh.com">
+                            <div class="error-message" id="email-error">Heh! Ini belum diisi!</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telepon" class="required">No. HP/WhatsApp Aktif</label>
+                            <input type="tel" id="telepon" class="form-control" placeholder="082255740827">
+                            <div class="error-message" id="telepon-error">Heh! Ini belum diisi!</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="required">Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="laki" name="gender" value="Laki-laki">
+                                    <label for="laki">Laki-laki</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="perempuan" name="gender" value="Perempuan">
+                                    <label for="perempuan">Perempuan</label>
+                                </div>
+                            </div>
+                            <div class="error-message" id="gender-error">Heh! Ini belum diisi!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pilihan Ekstrakurikuler -->
+            <div class="form-section" id="extracurricular-section">
+                <h3 class="section-title">Pilihan Ekstrakurikuler (Pilih 1-3)</h3>
+                <div class="extracurricular-grid" id="extracurricularGrid">
+                    <!-- Opsi ekstrakurikuler akan diisi oleh JavaScript -->
+                </div>
+                <div class="error-message" id="extracurricular-error">Heh! Pilih minimal 1 ekstrakurikuler!</div>
+            </div>
+            
+            <!-- Alasan dan Informasi Tambahan -->
+            <div class="form-section">
+                <h3 class="section-title">Informasi Tambahan</h3>
+                
+                <div class="form-group">
+                    <label for="alasan" class="required">Alasan memilih ekstrakurikuler tersebut</label>
+                    <textarea id="alasan" class="form-control" rows="4" placeholder="Jelaskan alasan Anda memilih ekstrakurikuler tersebut dan pengalaman terkait jika ada"></textarea>
+                    <div class="error-message" id="alasan-error">Heh! Ini belum diisi!</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="kesehatan">Informasi Kesehatan (alergi, kondisi khusus, dll.)</label>
+                    <textarea id="kesehatan" class="form-control" rows="2" placeholder="Kosongkan jika tidak ada"></textarea>
+                </div>
+            </div>
+            
+            <!-- Persetujuan -->
+            <div class="form-section">
+                <div class="form-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="persetujuan">
+                        <label for="persetujuan" class="required">Saya menyetujui bahwa data yang saya berikan adalah benar dan siap mengikuti seluruh kegiatan ekstrakurikuler yang saya pilih.</label>
+                    </div>
+                    <div class="error-message" id="persetujuan-error">Heh! Anda harus menyetujui persyaratan!</div>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <i class="fas fa-paper-plane"></i> KIRIM PENDAFTARAN
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2026 SMAN 1 Tarakan | Jl. KH Dewantara, Karang Balik, Tarakan Barat, Kalimantan Utara</p>
+            <p>Telp: (0551) 123456 | Email: info@sman1tarakan.sch.id</p>
+            
+            <div class="contact-info">
+                <p><i class="fas fa-user-circle"></i> <strong>Admin Pendaftaran:</strong> Anastasya Octavina W (XII-I)</p>
+                <p><i class="fab fa-whatsapp"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/6282255740827" target="_blank">082255740827</a></p>
+                <p><i class="fas fa-info-circle"></i> Silakan hubungi saya jika ada yang mau ditanyakan</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal untuk Detail Ekstrakurikuler -->
+    <div class="modal" id="extracurricularModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title" id="modalTitle">Judul Ekstrakurikuler</h3>
+            
+            <div class="modal-info">
+                <div class="modal-info-item">
+                    <h4><i class="far fa-calendar"></i> Hari</h4>
+                    <p id="modalHari">-</p>
+                </div>
+                <div class="modal-info-item">
+                    <h4><i class="far fa-clock"></i> Waktu</h4>
+                    <p id="modalWaktu">-</p>
+                </div>
+                <div class="modal-info-item">
+                    <h4><i class="fas fa-map-marker-alt"></i> Tempat</h4>
+                    <p id="modalTempat">-</p>
+                </div>
+                <div class="modal-info-item">
+                    <h4><i class="fas fa-user-friends"></i> Pembina</h4>
+                    <p id="modalPembina">-</p>
+                </div>
+            </div>
+            
+            <div class="modal-description" id="modalDescription">
+                Deskripsi ekstrakurikuler akan ditampilkan di sini.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data ekstrakurikuler lengkap dengan jadwal
+        const extracurriculars = [
+            { 
+                id: 'paskibra', 
+                name: 'Paskibra', 
+                icon: 'fas fa-flag', 
+                hari: 'Sabtu', 
+                waktu: '07.00 - 12.00 WITA',
+                tempat: 'Lapangan Upacara',
+                pembina: 'Bpk. Ahmad Rizal, S.Pd.',
+                desc: 'Latihan baris-berbaris, pengibaran bendera, pembinaan karakter disiplin dan nasionalisme.'
+            },
+            { 
+                id: 'pasgat', 
+                name: 'PASGAT', 
+                icon: 'fas fa-shield-alt', 
+                hari: 'Jumat', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Aula Serbaguna',
+                pembina: 'Bpk. Muhammad Arif, S.Pd.',
+                desc: 'Pengembangan kemampuan bela diri, kedisiplinan, dan pertahanan diri.'
+            },
+            { 
+                id: 'titik-fokus', 
+                name: 'Titik Fokus', 
+                icon: 'fas fa-camera', 
+                hari: 'Rabu', 
+                waktu: '15.30 - 17.30 WITA',
+                tempat: 'Lab. Multimedia',
+                pembina: 'Ibu. Dian Sari, S.Sn.',
+                desc: 'Pengembangan skill fotografi dan videografi, dokumentasi kegiatan sekolah.'
+            },
+            { 
+                id: 'greenteam', 
+                name: 'Green Team', 
+                icon: 'fas fa-leaf', 
+                hari: 'Sabtu', 
+                waktu: '08.00 - 11.00 WITA',
+                tempat: 'Taman Sekolah',
+                pembina: 'Ibu. Maya Indah, S.Pd.',
+                desc: 'Kegiatan lingkungan hidup, penghijauan, daur ulang, dan pelestarian alam.'
+            },
+            { 
+                id: 'paduan-suara', 
+                name: 'Paduan Suara', 
+                icon: 'fas fa-music', 
+                hari: 'Selasa & Kamis', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Aula Musik',
+                pembina: 'Ibu. Siti Nurhaliza, S.Sn.',
+                desc: 'Latihan vokal, harmonisasi, dan persiapan lomba paduan suara.'
+            },
+            { 
+                id: 'tari', 
+                name: 'Tari', 
+                icon: 'fas fa-user-tie', 
+                hari: 'Senin & Rabu', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Studio Tari',
+                pembina: 'Ibu. Rina Melati, S.Sn.',
+                desc: 'Pengembangan seni tari tradisional dan modern, persiapan pentas seni.'
+            },
+            { 
+                id: 'pmr', 
+                name: 'PMR', 
+                icon: 'fas fa-heartbeat', 
+                hari: 'Jumat', 
+                waktu: '14.00 - 16.30 WITA',
+                tempat: 'Ruang PMR',
+                pembina: 'Ibu. dr. Sarah Fitriani',
+                desc: 'Pelatihan pertolongan pertama, kesehatan remaja, dan kepalangmerahan.'
+            },
+            { 
+                id: 'pik-r', 
+                name: 'PIK-R', 
+                icon: 'fas fa-users', 
+                hari: 'Sabtu', 
+                waktu: '09.00 - 12.00 WITA',
+                tempat: 'Ruang BK',
+                pembina: 'Ibu. Lisa Permata, S.Psi.',
+                desc: 'Pusat informasi dan konseling remaja, pembinaan karakter dan kesehatan reproduksi.'
+            },
+            { 
+                id: 'kkr', 
+                name: 'KKR', 
+                icon: 'fas fa-cross', 
+                hari: 'Minggu', 
+                waktu: '10.00 - 12.00 WITA',
+                tempat: 'Gereja Sekolah',
+                pembina: 'Bpk. Yohanes Kristianto',
+                desc: 'Kegiatan kerohanian Kristen, ibadah, dan pembinaan iman.'
+            },
+            { 
+                id: 'debat', 
+                name: 'Debat', 
+                icon: 'fas fa-microphone', 
+                hari: 'Selasa & Kamis', 
+                waktu: '15.30 - 17.30 WITA',
+                tempat: 'Ruang Debat',
+                pembina: 'Bpk. Andi Wijaya, S.Pd.',
+                desc: 'Pengembangan kemampuan public speaking, argumentasi, dan logika berpikir.'
+            },
+            { 
+                id: 'bhs-inggris', 
+                name: 'Bahasa Inggris', 
+                icon: 'fas fa-language', 
+                hari: 'Senin & Rabu', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Lab. Bahasa',
+                pembina: 'Ibu. Maria Magdalena, S.Pd.',
+                desc: 'Penguasaan bahasa Inggris melalui conversation, debate, dan writing.'
+            },
+            { 
+                id: 'voly', 
+                name: 'Bola Voli', 
+                icon: 'fas fa-volleyball-ball', 
+                hari: 'Selasa & Jumat', 
+                waktu: '15.30 - 17.30 WITA',
+                tempat: 'Lapangan Voli',
+                pembina: 'Bpk. Rudi Hartono, S.Pd.',
+                desc: 'Latihan teknik dasar, strategi permainan, dan persiapan turnamen.'
+            },
+            { 
+                id: 'badminton', 
+                name: 'Badminton', 
+                icon: 'fas fa-table-tennis', 
+                hari: 'Senin & Kamis', 
+                waktu: '16.00 - 18.00 WITA',
+                tempat: 'Gor Sekolah',
+                pembina: 'Bpk. Susilo Bambang, S.Pd.',
+                desc: 'Pengembangan skill bulutangkis, teknik pukulan, dan persiapan lomba.'
+            },
+            { 
+                id: 'futsal', 
+                name: 'Futsal', 
+                icon: 'fas fa-futbol', 
+                hari: 'Rabu & Sabtu', 
+                waktu: '16.00 - 18.00 WITA',
+                tempat: 'Lapangan Futsal',
+                pembina: 'Bpk. Joko Santoso, S.Pd.',
+                desc: 'Latihan teknik futsal, kerjasama tim, dan persiapan turnamen.'
+            },
+            { 
+                id: 'matematika', 
+                name: 'Matematika', 
+                icon: 'fas fa-square-root-alt', 
+                hari: 'Selasa', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Lab. Matematika',
+                pembina: 'Bpk. Budi Setiawan, M.Pd.',
+                desc: 'Pengayaan materi matematika, persiapan olimpiade, dan pemecahan masalah.'
+            },
+            { 
+                id: 'biologi', 
+                name: 'Biologi', 
+                icon: 'fas fa-dna', 
+                hari: 'Kamis', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Lab. Biologi',
+                pembina: 'Ibu. Sari Dewi, M.Pd.',
+                desc: 'Eksperimen biologi, penelitian ilmiah, dan persiapan olimpiade biologi.'
+            },
+            { 
+                id: 'fisika', 
+                name: 'Fisika', 
+                icon: 'fas fa-atom', 
+                hari: 'Rabu', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Lab. Fisika',
+                pembina: 'Bpk. Agus Salim, M.Pd.',
+                desc: 'Eksperimen fisika, pemecahan masalah, dan persiapan olimpiade fisika.'
+            },
+            { 
+                id: 'geografi', 
+                name: 'Geografi', 
+                icon: 'fas fa-globe-asia', 
+                hari: 'Jumat', 
+                waktu: '14.00 - 16.00 WITA',
+                tempat: 'Lab. Geografi',
+                pembina: 'Bpk. Arifin Jaya, M.Pd.',
+                desc: 'Studi lapangan, pembuatan peta, dan penelitian geografis.'
+            },
+            { 
+                id: 'astronomi', 
+                name: 'Astronomi', 
+                icon: 'fas fa-moon', 
+                hari: 'Sabtu Malam', 
+                waktu: '19.00 - 21.00 WITA',
+                tempat: 'Rooftop Sekolah',
+                pembina: 'Bpk. Hendra Gunawan, M.Si.',
+                desc: 'Pengamatan bintang, planet, dan benda langit, persiapan olimpiade astronomi.'
+            },
+            { 
+                id: 'basket', 
+                name: 'Basket', 
+                icon: 'fas fa-basketball-ball', 
+                hari: 'Senin & Kamis', 
+                waktu: '16.00 - 18.00 WITA',
+                tempat: 'Lapangan Basket',
+                pembina: 'Bpk. Bambang Supriyadi, S.Pd.',
+                desc: 'Latihan teknik basket, strategi permainan, dan persiapan turnamen.'
+            },
+            { 
+                id: 'romansa', 
+                name: 'Romansa', 
+                icon: 'fas fa-book', 
+                hari: 'Selasa', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Perpustakaan',
+                pembina: 'Ibu. Rini Astuti, S.S.',
+                desc: 'Klub sastra, diskusi karya sastra, penulisan kreatif, dan bedah buku.'
+            },
+            { 
+                id: 'litara', 
+                name: 'Litara', 
+                icon: 'fas fa-theater-masks', 
+                hari: 'Jumat', 
+                waktu: '15.30 - 18.00 WITA',
+                tempat: 'Aula Serbaguna',
+                pembina: 'Bpk. Denny Cahyadi, S.Sn.',
+                desc: 'Teater dan seni peran, latihan akting, dan produksi pertunjukan.'
+            },
+            { 
+                id: '4-pilar', 
+                name: '4 Pilar', 
+                icon: 'fas fa-landmark', 
+                hari: 'Rabu', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Ruang PPKn',
+                pembina: 'Bpk. Sudirman, M.Pd.',
+                desc: 'Pembinaan wawasan kebangsaan, Pancasila, dan kewarganegaraan.'
+            },
+            { 
+                id: 'bhs-indonesia', 
+                name: 'Bahasa Indonesia', 
+                icon: 'fas fa-book-open', 
+                hari: 'Kamis', 
+                waktu: '15.00 - 17.00 WITA',
+                tempat: 'Lab. Bahasa Indonesia',
+                pembina: 'Ibu. Wulandari, M.Pd.',
+                desc: 'Pengembangan kemampuan berbahasa Indonesia, penulisan karya ilmiah, dan debat.'
+            },
+            { 
+                id: 'rohis', 
+                name: 'Rohis', 
+                icon: 'fas fa-mosque', 
+                hari: 'Jumat', 
+                waktu: '13.00 - 15.00 WITA',
+                tempat: 'Musholla',
+                pembina: 'Bpk. Ahmad Fauzi, S.Ag.',
+                desc: 'Kegiatan kerohanian Islam, kajian keislaman, dan pembinaan akhlak mulia.'
+            },
+            { 
+                id: 'persekutuan-doa', 
+                name: 'Persekutuan Doa', 
+                icon: 'fas fa-hands-praying', 
+                hari: 'Rabu', 
+                waktu: '13.00 - 14.30 WITA',
+                tempat: 'Ruang Doa',
+                pembina: 'Ibu. Ruth Simanjuntak',
+                desc: 'Persekutuan doa, pembinaan iman Kristen, dan sharing spiritual.'
+            },
+            { 
+                id: 'kir', 
+                name: 'KIR', 
+                icon: 'fas fa-flask', 
+                hari: 'Sabtu', 
+                waktu: '08.00 - 12.00 WITA',
+                tempat: 'Lab. IPA Terpadu',
+                pembina: 'Bpk. Indra Gunawan, M.Si.',
+                desc: 'Karya Ilmiah Remaja, penelitian ilmiah, dan persiapan lomba karya tulis.'
+            }
+        ];
+
+        // Inisialisasi variabel
+        let selectedExtracurriculars = [];
+        
+        // Render opsi ekstrakurikuler
+        const extracurricularGrid = document.getElementById('extracurricularGrid');
+        extracurriculars.forEach(extracurricular => {
+            const card = document.createElement('div');
+            card.className = 'extracurricular-card';
+            card.setAttribute('data-id', extracurricular.id);
+            card.innerHTML = `
+                <i class="${extracurricular.icon}"></i>
+                <h3>${extracurricular.name}</h3>
+                <div class="schedule"><i class="far fa-calendar"></i> ${extracurricular.hari}</div>
+                <div class="schedule"><i class="far fa-clock"></i> ${extracurricular.waktu}</div>
+                <p class="desc">${extracurricular.desc.substring(0, 70)}...</p>
+                <div class="detail-btn" style="display:none">Klik untuk detail</div>
+            `;
+            
+            // Tambahkan event listener untuk seleksi
+            card.addEventListener('click', function(e) {
+                if (!e.target.classList.contains('detail-btn')) {
+                    // Batasi maksimal 3 pilihan
+                    const selectedCards = document.querySelectorAll('.extracurricular-card.selected');
+                    if (this.classList.contains('selected')) {
+                        this.classList.remove('selected');
+                        const index = selectedExtracurriculars.indexOf(extracurricular.id);
+                        if (index > -1) selectedExtracurriculars.splice(index, 1);
+                    } else if (selectedCards.length < 3) {
+                        this.classList.add('selected');
+                        selectedExtracurriculars.push(extracurricular.id);
+                    } else {
+                        showError('extracurricular-error', 'Anda hanya dapat memilih maksimal 3 ekstrakurikuler');
+                    }
+                    hideError('extracurricular-error');
+                }
+            });
+            
+            // Tambahkan tombol detail
+            const detailBtn = document.createElement('div');
+            detailBtn.className = 'detail-btn';
+            detailBtn.innerHTML = '<i class="fas fa-info-circle"></i> Klik untuk detail';
+            detailBtn.style.cssText = 'position: absolute; bottom: 10px; right: 10px; font-size: 12px; color: var(--mahogany-medium); cursor: pointer;';
+            detailBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                showExtracurricularDetail(extracurricular);
+            });
+            
+            card.appendChild(detailBtn);
+            extracurricularGrid.appendChild(card);
+        });
+
+        // Tampilkan tanggal dan waktu saat ini
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            const dateTimeStr = now.toLocaleDateString('id-ID', options);
+            document.getElementById('currentDateTime').textContent = dateTimeStr;
+        }
+        
+        // Update waktu setiap detik
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // Fungsi untuk menampilkan error
+        function showError(elementId, message = 'Heh! Ini belum diisi!') {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+            
+            // Tambahkan class error pada input
+            const inputId = elementId.replace('-error', '');
+            const inputElement = document.getElementById(inputId);
+            if (inputElement) {
+                inputElement.classList.add('error');
+            }
+            
+            // Animasi goyang
+            errorElement.classList.add('shake');
+            setTimeout(() => {
+                errorElement.classList.remove('shake');
+            }, 500);
+        }
+        
+        // Fungsi untuk menyembunyikan error
+        function hideError(elementId) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.classList.remove('show');
+            
+            // Hapus class error dari input
+            const inputId = elementId.replace('-error', '');
+            const inputElement = document.getElementById(inputId);
+            if (inputElement) {
+                inputElement.classList.remove('error');
+            }
+        }
+        
+        // Validasi form
+        function validateForm() {
+            let isValid = true;
+            
+            // Validasi nama
+            if (!document.getElementById('nama').value.trim()) {
+                showError('nama-error');
+                isValid = false;
+            } else {
+                hideError('nama-error');
+            }
+            
+            // Validasi NIS
+            if (!document.getElementById('nis').value.trim()) {
+                showError('nis-error');
+                isValid = false;
+            } else {
+                hideError('nis-error');
+            }
+            
+            // Validasi kelas
+            if (!document.getElementById('kelas').value) {
+                showError('kelas-error');
+                isValid = false;
+            } else {
+                hideError('kelas-error');
+            }
+            
+            // Validasi email
+            const email = document.getElementById('email').value.trim();
+            if (!email) {
+                showError('email-error');
+                isValid = false;
+            } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showError('email-error', 'Format email tidak valid!');
+                isValid = false;
+            } else {
+                hideError('email-error');
+            }
+            
+            // Validasi telepon
+            const telepon = document.getElementById('telepon').value.trim();
+            if (!telepon) {
+                showError('telepon-error');
+                isValid = false;
+            } else if (!/^[0-9]{10,13}$/.test(telepon)) {
+                showError('telepon-error', 'Nomor HP tidak valid!');
+                isValid = false;
+            } else {
+                hideError('telepon-error');
+            }
+            
+            // Validasi jenis kelamin
+            if (!document.querySelector('input[name="gender"]:checked')) {
+                showError('gender-error');
+                isValid = false;
+            } else {
+                hideError('gender-error');
+            }
+            
+            // Validasi ekstrakurikuler
+            if (selectedExtracurriculars.length === 0) {
+                showError('extracurricular-error');
+                isValid = false;
+            } else {
+                hideError('extracurricular-error');
+            }
+            
+            // Validasi alasan
+            if (!document.getElementById('alasan').value.trim()) {
+                showError('alasan-error');
+                isValid = false;
+            } else {
+                hideError('alasan-error');
+            }
+            
+            // Validasi persetujuan
+            if (!document.getElementById('persetujuan').checked) {
+                showError('persetujuan-error');
+                isValid = false;
+            } else {
+                hideError('persetujuan-error');
+            }
+            
+            return isValid;
+        }
+        
+        // Tampilkan detail ekstrakurikuler dalam modal
+        function showExtracurricularDetail(extracurricular) {
+            document.getElementById('modalTitle').textContent = extracurricular.name;
+            document.getElementById('modalHari').textContent = extracurricular.hari;
+            document.getElementById('modalWaktu').textContent = extracurricular.waktu;
+            document.getElementById('modalTempat').textContent = extracurricular.tempat;
+            document.getElementById('modalPembina').textContent = extracurricular.pembina;
+            document.getElementById('modalDescription').textContent = extracurricular.desc;
+            
+            document.getElementById('extracurricularModal').style.display = 'flex';
+        }
+        
+        // Event listener untuk navigasi
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('data-target');
+                    if (targetId) {
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                    
+                    // Animasi goyang pada menu
+                    this.classList.add('shake');
+                    setTimeout(() => {
+                        this.classList.remove('shake');
+                    }, 500);
+                }
+            });
+        });
+        
+        // Event listener untuk tombol kontak
+        document.getElementById('contact-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert('Silakan hubungi Anastasya Octavina W (XII-I) via WhatsApp: 082255740827');
+        });
+        
+        // Event listener untuk tombol submit
+        document.getElementById('submitBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            if (validateForm()) {
+                // Kumpulkan data
+                const formData = {
+                    nama: document.getElementById('nama').value.trim(),
+                    nis: document.getElementById('nis').value.trim(),
+                    kelas: document.getElementById('kelas').value,
+                    email: document.getElementById('email').value.trim(),
+                    telepon: document.getElementById('telepon').value.trim(),
+                    gender: document.querySelector('input[name="gender"]:checked')?.value,
+                    extracurriculars: selectedExtracurriculars.map(id => {
+                        const ext = extracurriculars.find(e => e.id === id);
+                        return ext ? ext.name : id;
+                    }),
+                    alasan: document.getElementById('alasan').value.trim(),
+                    kesehatan: document.getElementById('kesehatan').value.trim(),
+                    waktuPengisian: document.getElementById('currentDateTime').textContent
+                };
+                
+                console.log('Data pendaftaran:', formData);
+                
+                // Tampilkan pesan sukses
+                alert(`Pendaftaran berhasil!\n\nData Anda telah dikirim. Silakan cek email ${formData.email} untuk konfirmasi lebih lanjut.\n\nJangan lupa untuk bergabung dengan grup WhatsApp ekstrakurikuler yang Anda pilih.`);
+                
+                // Reset form (opsional)
+                // document.getElementById('registrationForm').reset();
+                // document.querySelectorAll('.extracurricular-card.selected').forEach(card => {
+                //     card.classList.remove('selected');
+                // });
+                // selectedExtracurriculars = [];
+            } else {
+                // Animasi goyang pada tombol submit
+                this.classList.add('shake');
+                setTimeout(() => {
+                    this.classList.remove('shake');
+                }, 500);
+            }
+        });
+        
+        // Event listener untuk menutup modal
+        document.getElementById('modalClose').addEventListener('click', function() {
+            document.getElementById('extracurricularModal').style.display = 'none';
+        });
+        
+        // Tutup modal saat klik di luar konten
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('extracurricularModal');
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Event listener untuk validasi real-time
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('blur', function() {
+                const id = this.id;
+                const value = this.value.trim();
+                
+                if (!value) {
+                    showError(`${id}-error`);
+                } else {
+                    hideError(`${id}-error`);
+                    
+                    // Validasi khusus untuk email dan telepon
+                    if (id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        showError(`${id}-error`, 'Format email tidak valid!');
+                    } else if (id === 'telepon' && !/^[0-9]{10,13}$/.test(value)) {
+                        showError(`${id}-error`, 'Nomor HP tidak valid!');
+                    }
+                }
+            });
+        });
+        
+        // Event listener untuk radio button
+        document.querySelectorAll('input[name="gender"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                hideError('gender-error');
+            });
+        });
+        
+        // Event listener untuk checkbox persetujuan
+        document.getElementById('persetujuan').addEventListener('change', function() {
+            hideError('persetujuan-error');
+        });
+        
+        // Event listener untuk textarea alasan
+        document.getElementById('alasan').addEventListener('blur', function() {
+            if (!this.value.trim()) {
+                showError('alasan-error');
+            } else {
+                hideError('alasan-error');
+            }
+        });
+        
+        // Inisialisasi halaman dengan scroll ke form
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                document.getElementById('form-section').scrollIntoView({ behavior: 'smooth' });
+            }, 500);
+        });
+    </script>
+</body>
+</html>
